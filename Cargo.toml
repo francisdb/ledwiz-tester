@@ -1,0 +1,65 @@
+[package]
+name = "ledwiz-tester"
+description = "Tests the outputs of an LED-Wiz, in a window or on the command line"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/francisdb/ledwiz-tester"
+readme = "README.md"
+keywords = ["ledwiz", "led", "usb", "pinball", "tester"]
+categories = ["command-line-utilities", "hardware-support"]
+exclude = ["/.github", "/.gitattributes", "/.gitignore", "/clippy.toml"]
+
+[dependencies]
+# From GitHub until it is on crates.io.
+ledwiz = { version = "0.1", git = "https://github.com/francisdb/ledwiz-rs" }
+clap = { version = "4", features = ["derive"] }
+# Ctrl+C, and on Linux and macOS also an SSH connection that drops.
+ctrlc = { version = "3", features = ["termination"] }
+env_logger = "0.11"
+iced = { version = "0.14", features = ["tokio", "fira-sans"] }
+log = "0.4"
+png = "0.18"
+
+[dev-dependencies]
+iced_test = "0.14"
+tempfile = "3"
+
+[lints.clippy]
+# Something may be switched on when a line fails: what can fail is a
+# value. Tests may still panic (clippy.toml).
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unreachable = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+# cargo deb
+[package.metadata.deb]
+maintainer = "francisdb <francisdb@users.noreply.github.com>"
+section = "utils"
+extended-description = """
+Switches the outputs of an LED-Wiz on for a moment, one at a time, in a \
+window or on the command line."""
+# What the window opens at run time is not found by $auto.
+depends = "$auto, libwayland-client0, libxkbcommon0"
+recommends = "libvulkan1, libgl1, libegl1, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, xdg-desktop-portal"
+maintainer-scripts = "packaging/deb"
+assets = [
+    ["target/release/ledwiz-tester", "usr/bin/", "755"],
+    ["packaging/udev/70-ledwiz.rules", "usr/lib/udev/rules.d/70-ledwiz-tester.rules", "644"],
+    ["packaging/ledwiz-tester.desktop", "usr/share/applications/", "644"],
+    ["assets/icon.svg", "usr/share/icons/hicolor/scalable/apps/ledwiz-tester.svg", "644"],
+    ["README.md", "usr/share/doc/ledwiz-tester/", "644"],
+]
+license-file = ["LICENSE", "0"]

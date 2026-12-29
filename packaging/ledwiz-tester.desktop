@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=LED-Wiz Tester
+Comment=Switch the outputs of an LED-Wiz on for a moment
+Exec=ledwiz-tester
+Icon=ledwiz-tester
+Categories=Utility;HardwareSettings;
+Keywords=pinball;ledwiz;
