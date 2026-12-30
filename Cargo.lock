@@ -1759,7 +1759,8 @@ dependencies = [
 [[package]]
 name = "ledwiz"
 version = "0.1.0"
-source = "git+https://github.com/francisdb/ledwiz-rs#0988c86e899048990139ca297d49ea87e981c55f"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "18f5630bb3da9fba04f636ed1b08f728f396f99a832ccb3ffa1a8ad078763cae"
 dependencies = [
  "hidapi",
  "log",

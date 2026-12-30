@@ -12,8 +12,7 @@ categories = ["command-line-utilities", "hardware-support"]
 exclude = ["/.github", "/.gitattributes", "/.gitignore", "/clippy.toml", "/assets/screenshot.png"]
 
 [dependencies]
-# From GitHub until it is on crates.io.
-ledwiz = { version = "0.1", git = "https://github.com/francisdb/ledwiz-rs" }
+ledwiz = "0.1"
 clap = { version = "4", features = ["derive"] }
 # Ctrl+C, and on Linux and macOS also an SSH connection that drops.
 ctrlc = { version = "3", features = ["termination"] }
