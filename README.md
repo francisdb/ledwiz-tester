@@ -2,6 +2,8 @@
 
 Switches the outputs of an LED-Wiz on for a moment, to see what they do. It sets nothing up and keeps nothing. For Linux, Windows and macOS.
 
+<img src="https://raw.githubusercontent.com/francisdb/ledwiz-tester/main/assets/screenshot.png" width="730" alt="The window: a button for each of the 32 outputs, with Next and Stop above them">
+
 `ledwiz-tester` opens a window: click an output, or go through them with **Next**. `ledwiz-tester --demo` tries it without a board.
 
 Over SSH:
