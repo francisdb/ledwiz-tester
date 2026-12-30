@@ -1,0 +1,78 @@
+name: Release-plz
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  # Keeps a pull request open with the next version and its changelog.
+  pr:
+    if: github.repository_owner == 'francisdb'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: release-plz-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal
+      - uses: release-plz/action@v0.5
+        with:
+          command: release-pr
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Merging that pull request publishes the version on crates.io, as a
+  # trusted publisher, and makes the tag and the GitHub release.
+  release:
+    if: github.repository_owner == 'francisdb'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+      id-token: write
+    outputs:
+      created: ${{ steps.release.outputs.releases_created }}
+      tag: ${{ steps.release.outputs.releases_created == 'true' && fromJSON(steps.release.outputs.releases)[0].tag || '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal
+      - uses: release-plz/action@v0.5
+        id: release
+        with:
+          command: release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # A tag made with GITHUB_TOKEN starts no other workflow, so the files for
+  # the GitHub release are built here.
+  build:
+    needs: release
+    if: needs.release.outputs.created == 'true'
+    uses: ./.github/workflows/build.yml
+    with:
+      version: ${{ needs.release.outputs.tag }}
+
+  files:
+    needs: [release, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.release.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - run: gh release upload "$TAG" files/*
