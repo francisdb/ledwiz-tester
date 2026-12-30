@@ -1,0 +1,3 @@
+[workspace]
+# Only merging the release pull request makes a release.
+release_always = false
