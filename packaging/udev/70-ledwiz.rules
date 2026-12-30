@@ -1,4 +1,7 @@
-# LED-Wiz: lets the logged-in user open it. A Pinscape controller with an
-# LED-Wiz ID has a rule of its own.
+# Lets the logged-in user open the board.
+
+# LED-Wiz, any unit number. Also a Pinscape controller that uses an LED-Wiz ID.
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="fafa", ATTRS{idProduct}=="00f?", TAG+="uaccess"
+
+# ZebsBoards output boards, which work like an LED-Wiz.
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="20a0", ATTRS{manufacturer}=="*[Zz]ebs[Bb]oards*", TAG+="uaccess"

@@ -46,7 +46,7 @@ The board itself is driven by the [ledwiz](https://crates.io/crates/ledwiz) crat
 
 ## Other tools
 
-- [`ledwiz_test`](https://github.com/jsm174/libdof/blob/HEAD/src/tools/ledwiz_test.cpp) of libdof, for the command line, goes through all outputs, one second each. It was the starting point for this program.
+- [`ledwiz_test`](https://github.com/vpinball/libdof/blob/HEAD/src/tools/ledwiz_test.cpp) of libdof, for the command line, goes through all outputs, one second each. It was the starting point for this program.
 - [LEDWizSDK](https://github.com/benbaker76/LEDWizSDK) has a demo program for Windows.
 - [setledwiz](https://github.com/mahuti/setledwiz) sets outputs from the command line on Linux; it calls itself unfinished.
 
